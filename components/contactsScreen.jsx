@@ -7,9 +7,15 @@ export default function ContactsScreen({ contacts, setContacts, loading }) {
   const [phone, setPhone] = useState('');
 
   const addContact = () => {
-    if (!name.trim() || !phone.trim()) return Alert.alert('Missing info', 'Enter both name and phone.');
-    if (!/^\+?[0-9]{7,15}$/.test(phone.trim())) return Alert.alert('Invalid number', 'Enter a valid phone number.');
-    if (contacts.length >= 5) return Alert.alert('Limit reached', 'You can save up to 5 contacts.');
+    if (!name.trim() || !phone.trim())
+       return Alert.alert('Missing info', 'Enter both name and phone.');
+
+    if (!/^\+?[0-9]{7,15}$/.test(phone.trim()))
+       return Alert.alert('Invalid number', 'Enter a valid phone number.');
+
+    if (contacts.length >= 5)
+       return Alert.alert('Limit reached', 'You can save up to 5 contacts.');
+      
     const item = { id: Date.now().toString(), name: name.trim(), phone: phone.trim(), primary: contacts.length === 0 };
     setContacts([item, ...contacts]);
     setName(''); setPhone('');
